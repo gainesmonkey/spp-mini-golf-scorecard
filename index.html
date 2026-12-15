@@ -3,1452 +3,1248 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Mini-Golf Scorecard | Spokane Party People</title>
-  <meta name="description" content="Interactive mobile-first Mini-Golf Scorecard by Spokane Party People. No app or login required." />
-  <meta name="theme-color" content="#1b2951" />
+  <title>Mini-Golf Party Leaderboard | Spokane Party People</title>
+  <meta name="description" content="Scan, enter your name, score yourself on the honor system, and compete on the live Spokane Party People mini-golf party leaderboard." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --navy: #1b2951;
-      --navy-deep: #121c38;
+      --navy-deep: #111b38;
       --gold: #f6c24a;
-      --gold-soft: #fef6df;
+      --gold-soft: #fff4d4;
       --coral: #e84a3d;
-      --coral-hover: #d13b2f;
+      --coral-soft: #fdebe9;
       --teal: #127873;
       --teal-soft: #e6f4f3;
       --cream: #faf5ea;
       --card: #ffffff;
-      --border: #e6e2d8;
-      --slate: #5b6478;
-      --ink: #1b2951;
-      --radius-lg: 18px;
-      --radius-md: 12px;
-      --shadow-sm: 0 2px 8px rgba(27, 41, 81, 0.06);
-      --shadow-md: 0 8px 24px rgba(27, 41, 81, 0.10);
+      --ink: #1e2433;
+      --muted: #5a647a;
+      --border: #e5dfd1;
+      --shadow: 0 10px 28px rgba(27, 41, 81, 0.10);
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--cream);
-      color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      min-height: 100vh;
-      line-height: 1.45;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     body {
-      background-image:
-        radial-gradient(circle at 10% 0%, rgba(246, 194, 74, 0.16), transparent 38%),
-        radial-gradient(circle at 92% 8%, rgba(18, 120, 115, 0.12), transparent 36%);
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #fff8e7 0%, var(--cream) 55%, #f2ead9 100%);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      display: flex;
+      flex-direction: column;
     }
 
     .app-shell {
-      max-width: 720px;
+      width: 100%;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 14px 14px 36px;
+      padding: 16px 14px 36px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
 
     /* Header */
-    .brand-header {
-      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
+    .hero-bar {
+      background: var(--navy);
       color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 18px 18px 16px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-      margin-bottom: 14px;
+      border-radius: 20px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .brand-header::after {
-      content: "";
-      position: absolute;
-      right: -28px;
-      top: -28px;
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(246, 194, 74, 0.28) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .brand-top {
+    .hero-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .brand-id {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-
-    .brand-crest {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1.5px solid rgba(246, 194, 74, 0.55);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-eyebrow {
-      font-size: 11px;
+    .brand-tag {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--gold);
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 2px;
     }
 
-    .brand-title {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 22px;
-      font-weight: 700;
-      margin: 0;
-      line-height: 1.15;
+    .party-pill {
+      background: rgba(255, 255, 255, 0.13);
       color: #ffffff;
-    }
-
-    .btn-reset-top {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
+      font-size: 11.5px;
       font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease;
-    }
-
-    .btn-reset-top:hover {
-      background: rgba(255, 255, 255, 0.22);
-    }
-
-    /* Controls Bar */
-    .controls-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .controls-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .segmented {
-      display: inline-flex;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 3px;
-      gap: 3px;
-      flex: 1;
-    }
-
-    .seg-btn {
-      flex: 1;
-      border: none;
-      background: transparent;
-      color: var(--slate);
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .seg-btn.active {
-      background: var(--navy);
-      color: #ffffff;
-      box-shadow: 0 2px 6px rgba(27, 41, 81, 0.2);
-    }
-
-    .view-toggle {
-      display: inline-flex;
-      background: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 3px;
-      gap: 3px;
-    }
-
-    .view-btn {
-      border: none;
-      background: transparent;
-      color: var(--slate);
-      font-family: 'Inter', sans-serif;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 7px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .view-btn.active {
-      background: var(--teal);
-      color: #ffffff;
-    }
-
-    /* Leader Banner */
-    .leader-banner {
-      background: linear-gradient(135deg, var(--gold-soft) 0%, #fffdf7 100%);
-      border: 1.5px solid var(--gold);
-      border-radius: var(--radius-lg);
-      padding: 12px 15px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .leader-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .trophy-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--gold);
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      flex-shrink: 0;
-      box-shadow: 0 2px 6px rgba(246, 194, 74, 0.45);
-    }
-
-    .leader-label {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--teal);
-    }
-
-    .leader-text {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--navy);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .leader-score-pill {
-      background: var(--navy);
-      color: var(--gold);
-      font-family: 'Fredoka', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    /* Hole Bar */
-    .hole-nav-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 12px;
-      margin-bottom: 14px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .hole-nav-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .hole-nav-title {
+    .hero-title {
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      font-size: 24px;
+      line-height: 1.15;
+      margin: 0;
     }
 
-    .round-pill {
-      font-family: 'Inter', sans-serif;
+    .hero-sub {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: #dce4f7;
+    }
+
+    .honor-badge {
+      background: var(--coral);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
       font-size: 11.5px;
       font-weight: 700;
-      background: var(--teal-soft);
-      color: var(--teal);
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
     }
 
-    .hole-arrows {
-      display: flex;
-      gap: 6px;
-    }
-
-    .arrow-btn {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      color: var(--navy);
-      border-radius: 9px;
-      padding: 6px 11px;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .arrow-btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .hole-pills {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
-      gap: 6px;
-    }
-
-    .hole-pill {
-      border: 1.5px solid var(--border);
-      background: var(--cream);
-      color: var(--navy);
-      border-radius: 10px;
-      padding: 8px 4px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.15s ease;
-    }
-
-    .hole-pill.active {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: #ffffff;
-      box-shadow: 0 3px 8px rgba(18, 120, 115, 0.25);
-    }
-
-    .hole-pill.scored:not(.active) {
-      border-color: rgba(18, 120, 115, 0.45);
-      background: var(--teal-soft);
-    }
-
-    /* Player Cards (Hole View) */
-    .players-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .player-card {
+    /* Cards */
+    .card {
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 13px 14px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
     }
 
-    .player-card.is-leader {
-      border-color: var(--gold);
-      background: linear-gradient(135deg, #ffffff 70%, var(--gold-soft) 100%);
-      box-shadow: 0 4px 14px rgba(246, 194, 74, 0.22);
+    .screen { display: none; flex-direction: column; gap: 14px; }
+    .screen.active { display: flex; }
+
+    .section-title {
+      font-family: 'Fraunces', Georgia, serif;
+      color: var(--navy);
+      font-size: 22px;
+      margin: 0 0 4px;
     }
 
-    .player-info {
-      flex: 1;
-      min-width: 0;
+    .section-desc {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 0 0 16px;
+      line-height: 1.45;
     }
 
-    .player-name-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 4px;
-    }
+    /* Form Controls */
+    .field { margin-bottom: 14px; }
 
-    .player-color-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .player-name-input {
-      font-family: 'Inter', sans-serif;
-      font-size: 16px;
+    .field label {
+      display: block;
+      font-size: 13px;
       font-weight: 700;
       color: var(--navy);
-      border: 1px solid transparent;
-      background: transparent;
-      border-radius: 7px;
-      padding: 3px 6px;
-      margin-left: -6px;
-      width: 100%;
-      max-width: 210px;
-      outline: none;
-      transition: border-color 0.15s, background 0.15s;
+      margin-bottom: 6px;
     }
 
-    .player-name-input:focus {
-      border-color: var(--teal);
-      background: var(--cream);
-    }
-
-    .player-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      color: var(--slate);
-    }
-
-    .total-chip {
-      background: var(--cream);
-      border: 1px solid var(--border);
-      color: var(--navy);
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
+    .field label span.opt {
+      font-weight: 500;
+      color: var(--muted);
       font-size: 12px;
     }
 
-    .player-card.is-leader .total-chip {
-      background: var(--gold);
-      border-color: var(--gold);
+    .field input {
+      width: 100%;
+      padding: 13px 14px;
+      font-size: 16px;
+      font-family: inherit;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fdfcf9;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .field input:focus {
+      border-color: var(--teal);
+      background: #ffffff;
+    }
+
+    .field-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .holes-picker {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .holes-btn {
+      border: 2px solid var(--border);
+      background: #fdfcf9;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 10px 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .holes-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--gold);
+    }
+
+    .prizes-strip {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .prize-chip {
+      background: var(--gold-soft);
+      border: 1.5px solid #efd086;
+      border-radius: 12px;
+      padding: 9px 10px;
+      text-align: center;
+    }
+
+    .prize-chip strong {
+      display: block;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--navy);
+      font-size: 12.5px;
+    }
+
+    .prize-chip small {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--coral);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(232, 74, 61, 0.28);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(18, 120, 115, 0.24);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--navy);
+      border: 2px solid var(--border);
+      font-size: 15px;
+      padding: 12px 16px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Scorecard Screen */
+    .player-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .player-banner strong {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 20px;
       color: var(--navy);
     }
 
-    .ace-chip {
-      background: var(--coral);
-      color: #ffffff;
+    .player-stats {
+      display: flex;
+      gap: 8px;
+      font-size: 12.5px;
       font-weight: 700;
-      font-size: 11px;
-      padding: 2px 7px;
+    }
+
+    .stat-pill {
+      background: var(--teal-soft);
+      color: var(--teal);
+      padding: 5px 10px;
       border-radius: 999px;
-      letter-spacing: 0.03em;
     }
 
-    .btn-remove-player {
-      background: transparent;
-      border: none;
-      color: #94a3b8;
-      font-size: 18px;
-      line-height: 1;
-      padding: 4px 6px;
+    .stat-pill.aces {
+      background: var(--gold-soft);
+      color: #8a5b00;
+    }
+
+    .hole-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .hole-dot {
+      min-width: 44px;
+      padding: 7px 6px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fdfcf9;
+      color: var(--navy);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-      border-radius: 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
     }
 
-    .btn-remove-player:hover {
-      color: var(--coral);
-      background: rgba(232, 74, 61, 0.08);
+    .hole-dot span.val {
+      font-size: 15px;
+      color: var(--teal);
+    }
+
+    .hole-dot.active {
+      border-color: var(--navy);
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .hole-dot.active span.val { color: var(--gold); }
+    .hole-dot.ace { border-color: var(--gold); background: var(--gold-soft); }
+    .hole-dot.ace.active { background: var(--navy); border-color: var(--gold); }
+
+    .hole-stage {
+      text-align: center;
+      padding: 14px 8px 18px;
+      background: #faf7f0;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .hole-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      color: var(--teal);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 10px;
     }
 
     .stepper {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
+      justify-content: center;
+      gap: 22px;
     }
 
     .step-btn {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
       border: none;
+      background: var(--navy);
+      color: #ffffff;
       font-family: 'Fredoka', sans-serif;
-      font-size: 26px;
-      font-weight: 600;
-      line-height: 1;
+      font-size: 34px;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      user-select: none;
-      transition: transform 0.08s ease, background 0.15s ease;
+      box-shadow: 0 6px 14px rgba(27, 41, 81, 0.18);
     }
 
-    .step-btn:active {
-      transform: scale(0.93);
-    }
+    .step-btn.plus { background: var(--teal); }
+    .step-btn:active { transform: scale(0.94); }
 
-    .step-minus {
-      background: var(--cream);
-      border: 1.5px solid var(--border);
-      color: var(--navy);
-    }
-
-    .step-minus:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .step-plus {
-      background: var(--coral);
-      color: #ffffff;
-      box-shadow: 0 3px 10px rgba(232, 74, 61, 0.28);
-    }
-
-    .step-plus:hover {
-      background: var(--coral-hover);
-    }
-
-    .step-value {
-      min-width: 34px;
-      text-align: center;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 24px;
+    .score-readout {
+      min-width: 72px;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 56px;
       font-weight: 700;
       color: var(--navy);
+      line-height: 1;
     }
 
-    .step-value.empty {
-      color: #b0b8c9;
-    }
-
-    /* Full Scorecard Grid View */
-    .table-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-sm);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .table-scroll {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    table.score-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-
-    .score-table th,
-    .score-table td {
-      padding: 10px 8px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .score-table th {
-      background: var(--navy);
-      color: #ffffff;
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 600;
-      font-size: 13px;
-      white-space: nowrap;
-    }
-
-    .score-table th:first-child,
-    .score-table td:first-child {
-      text-align: left;
-      padding-left: 14px;
-      position: sticky;
-      left: 0;
-      z-index: 2;
-      min-width: 118px;
-    }
-
-    .score-table td:first-child {
-      background: #ffffff;
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    .score-table tr.is-leader td {
-      background: var(--gold-soft);
-    }
-
-    .score-table tr.is-leader td:first-child {
-      background: var(--gold-soft);
-    }
-
-    .score-table td.total-col {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      background: var(--cream);
-      color: var(--navy);
-    }
-
-    .score-table tr.is-leader td.total-col {
+    .ace-callout {
+      display: inline-block;
+      margin-top: 10px;
       background: var(--gold);
       color: var(--navy);
-    }
-
-    .grid-cell-btn {
-      width: 36px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--cream);
-      color: var(--navy);
       font-family: 'Fredoka', sans-serif;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      visibility: hidden;
     }
 
-    .grid-cell-btn.empty {
-      color: #b0b8c9;
-    }
+    .ace-callout.show { visibility: visible; }
 
-    .grid-hint {
-      font-size: 12px;
-      color: var(--slate);
-      padding: 8px 14px;
-      background: var(--cream);
-      border-top: 1px solid var(--border);
-    }
-
-    /* Action Buttons Row */
-    .actions-row {
-      display: flex;
+    /* Leaderboard Screen */
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
     }
 
-    .btn-add-player {
-      flex: 1;
-      min-width: 150px;
-      background: var(--card);
-      border: 2px dashed var(--teal);
-      color: var(--teal);
-      border-radius: var(--radius-md);
-      padding: 13px 16px;
-      font-family: 'Inter', sans-serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.15s ease;
-    }
-
-    .btn-add-player:hover:not(:disabled) {
-      background: var(--teal-soft);
-    }
-
-    .btn-add-player:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-finish {
-      flex: 1;
-      min-width: 150px;
+    .leader-card {
       background: var(--navy);
-      border: none;
-      color: var(--gold);
-      border-radius: var(--radius-md);
-      padding: 13px 16px;
-      font-family: 'Inter', sans-serif;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-finish:hover {
-      background: var(--navy-deep);
-    }
-
-    /* Final Standings Card */
-    .podium-card {
-      background: linear-gradient(135deg, var(--navy) 0%, #24386e 100%);
       color: #ffffff;
-      border-radius: var(--radius-lg);
-      padding: 20px 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-md);
-      border: 2px solid var(--gold);
-      display: none;
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
     }
 
-    .podium-card.visible {
-      display: block;
+    .leader-card.aces-card {
+      background: linear-gradient(135deg, #127873 0%, #0d5b57 100%);
     }
 
-    .podium-title {
-      font-family: 'Fraunces', Georgia, serif;
-      font-size: 22px;
-      font-weight: 700;
-      margin: 0 0 4px;
+    .leader-label {
+      font-family: 'Fredoka', sans-serif;
       color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
 
-    .podium-sub {
-      font-size: 13.5px;
-      color: rgba(255, 255, 255, 0.82);
-      margin: 0 0 14px;
+    .leader-name {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.2;
+      margin-bottom: 4px;
+      word-break: break-word;
     }
 
-    .podium-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .leader-metric {
+      font-size: 12.5px;
+      color: #dce4f7;
+      font-weight: 600;
     }
 
-    .podium-row {
+    .lb-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(255, 255, 255, 0.10);
-      border-radius: 11px;
-      padding: 10px 14px;
+      margin-bottom: 10px;
     }
 
-    .podium-row.first {
-      background: rgba(246, 194, 74, 0.22);
-      border: 1px solid var(--gold);
-    }
-
-    .podium-rank {
-      font-family: 'Fredoka', sans-serif;
-      font-weight: 700;
-      color: var(--gold);
-      margin-right: 10px;
-    }
-
-    .podium-name {
-      font-weight: 700;
-      flex: 1;
-    }
-
-    .podium-strokes {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    /* Footer */
-    .spp-footer {
-      text-align: center;
-      padding: 14px 10px 6px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--slate);
-    }
-
-    .spp-footer a {
-      color: var(--navy);
-      font-weight: 700;
-      text-decoration: none;
-      border-bottom: 1.5px solid var(--gold);
-      padding-bottom: 1px;
-    }
-
-    .spp-footer a:hover {
-      color: var(--teal);
-    }
-
-    /* Reset Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(18, 28, 56, 0.62);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-box {
-      background: #ffffff;
-      border-radius: var(--radius-lg);
-      max-width: 380px;
-      width: 100%;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(18, 28, 56, 0.35);
-    }
-
-    .modal-title {
+    .lb-header h2 {
       font-family: 'Fraunces', Georgia, serif;
       font-size: 20px;
-      margin: 0 0 6px;
       color: var(--navy);
+      margin: 0;
     }
 
-    .modal-desc {
-      font-size: 14px;
-      color: var(--slate);
-      margin: 0 0 16px;
+    .refresh-btn {
+      border: 1.5px solid var(--border);
+      background: #fdfcf9;
+      color: var(--teal);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
     }
 
-    .modal-actions {
+    .lb-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
     }
 
-    .modal-btn {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 11px;
-      font-family: 'Inter', sans-serif;
+    .lb-row {
+      display: grid;
+      grid-template-columns: 38px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: #faf7f0;
+      border: 1.5px solid var(--border);
+    }
+
+    .lb-row.me {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .rank-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
       font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
-      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .modal-btn-primary {
-      background: var(--teal);
-      color: #ffffff;
-    }
+    .rank-badge.r1 { background: var(--gold); color: var(--navy); }
+    .rank-badge.r2 { background: #127873; color: #ffffff; }
+    .rank-badge.r3 { background: #e84a3d; color: #ffffff; }
 
-    .modal-btn-danger {
-      background: var(--coral);
-      color: #ffffff;
-    }
-
-    .modal-btn-cancel {
-      background: var(--cream);
+    .lb-name {
+      font-weight: 700;
+      font-size: 15px;
       color: var(--navy);
-      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .hidden {
-      display: none !important;
+    .you-tag {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+      text-transform: uppercase;
     }
 
-    @media (max-width: 440px) {
-      .brand-title { font-size: 19px; }
-      .step-btn { width: 44px; height: 44px; font-size: 24px; }
-      .player-name-input { max-width: 145px; font-size: 15px; }
+    .lb-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .lb-score {
+      text-align: right;
+    }
+
+    .lb-score strong {
+      display: block;
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 22px;
+      color: var(--navy);
+      line-height: 1;
+    }
+
+    .lb-score small {
+      font-size: 11px;
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .status-banner {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .status-banner.ok {
+      display: block;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .status-banner.err {
+      display: block;
+      background: var(--coral-soft);
+      color: #b42b20;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 12px 14px 24px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--navy);
+      font-weight: 700;
+      text-decoration: none;
     }
   </style>
 </head>
 <body>
   <main class="app-shell">
-    <!-- Header -->
-    <header class="brand-header">
-      <div class="brand-top">
-        <div class="brand-id">
-          <div class="brand-crest" aria-hidden="true">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-              <path d="M7 21V4" stroke="#f6c24a" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M7 4.5L17.5 8L7 11.5V4.5Z" fill="#e84a3d"/>
-              <ellipse cx="12" cy="20.5" rx="7.5" ry="2.2" fill="#127873"/>
-              <circle cx="15.5" cy="18.2" r="2" fill="#ffffff"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-eyebrow">Spokane Party People</div>
-            <h1 class="brand-title">Mini-Golf Scorecard</h1>
-          </div>
-        </div>
-        <button type="button" class="btn-reset-top" id="btnOpenReset">New Game</button>
+    <header class="hero-bar">
+      <div class="hero-top">
+        <span class="brand-tag">Spokane Party People</span>
+        <span class="party-pill" id="partyLabel">Today's Party</span>
+      </div>
+      <h1 class="hero-title">Mini-Golf Party Leaderboard</h1>
+      <div class="hero-sub">
+        <span class="honor-badge">Honor System &middot; Score Yourself</span>
+        <span>Lowest Score &amp; Most Hole-in-Ones Win</span>
       </div>
     </header>
 
-    <!-- Game Mode & View Controls -->
-    <section class="controls-card" aria-label="Scorecard settings">
-      <div class="controls-row">
-        <div class="segmented" role="group" aria-label="Hole count">
-          <button type="button" class="seg-btn active" data-holes="3">3 Holes</button>
-          <button type="button" class="seg-btn" data-holes="6">6 Holes (2 Rds)</button>
-          <button type="button" class="seg-btn" data-holes="9">9 Holes (3 Rds)</button>
+    <!-- SCREEN 1: CHECK-IN -->
+    <section id="screenCheckin" class="screen active">
+      <div class="card">
+        <h2 class="section-title">Step Up to the Tee</h2>
+        <p class="section-desc">Enter your name to start scoring. When you finish, your round posts straight to the live party leaderboard.</p>
+
+        <div class="prizes-strip">
+          <div class="prize-chip">
+            <strong>Prize 1: Lowest Score</strong>
+            <small>Fewest total strokes</small>
+          </div>
+          <div class="prize-chip">
+            <strong>Prize 2: Most Aces</strong>
+            <small>Most Hole-in-Ones</small>
+          </div>
         </div>
-        <div class="view-toggle" role="group" aria-label="Display mode">
-          <button type="button" class="view-btn active" data-view="hole">Hole View</button>
-          <button type="button" class="view-btn" data-view="table">Full Grid</button>
+
+        <form id="checkinForm" novalidate>
+          <div class="field">
+            <label for="playerName">Your Name</label>
+            <input id="playerName" name="playerName" type="text" maxlength="40" placeholder="e.g. Jordan Smith" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="playerEmail">Email Address <span class="opt">(optional)</span></label>
+            <input id="playerEmail" name="playerEmail" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email" />
+            <div class="field-hint">Optional. Never shown on the public leaderboard.</div>
+          </div>
+
+          <div class="field">
+            <label>How Many Holes Are You Playing?</label>
+            <div class="holes-picker" role="group" aria-label="Hole count">
+              <button type="button" class="holes-btn active" data-holes="3">3 Holes</button>
+              <button type="button" class="holes-btn" data-holes="6">6 Holes</button>
+              <button type="button" class="holes-btn" data-holes="9">9 Holes</button>
+            </div>
+          </div>
+
+          <div id="checkinError" class="status-banner err" style="margin-bottom:12px;"></div>
+
+          <button type="submit" class="btn btn-primary" id="startBtn">Start Scoring</button>
+        </form>
+      </div>
+
+      <button type="button" class="btn btn-outline" id="jumpLeaderboardBtn">View Live Party Leaderboard</button>
+    </section>
+
+    <!-- SCREEN 2: SCORECARD -->
+    <section id="screenScorecard" class="screen">
+      <div class="card">
+        <div class="player-banner">
+          <strong id="activePlayerName">Player</strong>
+          <div class="player-stats">
+            <span class="stat-pill" id="liveTotalPill">Total: 9</span>
+            <span class="stat-pill aces" id="liveAcesPill">Aces: 0</span>
+          </div>
+        </div>
+
+        <div class="hole-nav" id="holeNav"></div>
+
+        <div class="hole-stage">
+          <div class="hole-label" id="currentHoleLabel">Hole 1 of 3</div>
+          <div class="stepper">
+            <button type="button" class="step-btn" id="minusBtn" aria-label="Decrease strokes">&minus;</button>
+            <div class="score-readout" id="holeScoreVal">3</div>
+            <button type="button" class="step-btn plus" id="plusBtn" aria-label="Increase strokes">+</button>
+          </div>
+          <div class="ace-callout" id="aceCallout">Hole-in-One!</div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button type="button" class="btn btn-outline" id="prevHoleBtn">Previous</button>
+          <button type="button" class="btn btn-teal" id="nextHoleBtn">Next Hole</button>
+        </div>
+
+        <div id="submitStatus" class="status-banner" style="margin-bottom:10px;"></div>
+
+        <button type="button" class="btn btn-primary" id="finishBtn">Finish &amp; Post to Party Leaderboard</button>
+      </div>
+
+      <button type="button" class="btn btn-outline" id="scorecardLeaderboardBtn">Peek at Live Leaderboard</button>
+    </section>
+
+    <!-- SCREEN 3: LIVE CUMULATIVE PARTY LEADERBOARD -->
+    <section id="screenLeaderboard" class="screen">
+      <div id="postConfirmBanner" class="status-banner ok"></div>
+
+      <div class="leaders-grid">
+        <div class="leader-card">
+          <div class="leader-label">Lowest Score Leader</div>
+          <div class="leader-name" id="lowestLeaderName">No scores yet</div>
+          <div class="leader-metric" id="lowestLeaderMetric">Be the first to finish</div>
+        </div>
+        <div class="leader-card aces-card">
+          <div class="leader-label">Most Hole-in-Ones</div>
+          <div class="leader-name" id="acesLeaderName">Up for Grabs</div>
+          <div class="leader-metric" id="acesLeaderMetric">0 aces posted yet</div>
         </div>
       </div>
-    </section>
 
-    <!-- Live Leader Banner -->
-    <section class="leader-banner" id="leaderBanner" aria-live="polite">
-      <div class="leader-left">
-        <div class="trophy-badge" aria-hidden="true">&#127942;</div>
-        <div style="min-width:0;">
-          <div class="leader-label" id="leaderLabel">Lowest Score Wins</div>
-          <div class="leader-text" id="leaderText">Tap + to start scoring Hole 1</div>
+      <div class="card">
+        <div class="lb-header">
+          <h2 id="lbTitle">Party Standings</h2>
+          <button type="button" class="refresh-btn" id="refreshLbBtn">Refresh</button>
+        </div>
+        <div id="lbList" class="lb-list">
+          <div class="empty-state">Loading live party leaderboard...</div>
         </div>
       </div>
-      <div class="leader-score-pill hidden" id="leaderPill">0</div>
-    </section>
 
-    <!-- Hole Selector (Hole View) -->
-    <section class="hole-nav-card" id="holeNavCard">
-      <div class="hole-nav-header">
-        <div class="hole-nav-title">
-          <span id="currentHoleTitle">Hole 1</span>
-          <span class="round-pill" id="currentRoundPill">Round 1</span>
-        </div>
-        <div class="hole-arrows">
-          <button type="button" class="arrow-btn" id="btnPrevHole">&larr; Prev</button>
-          <button type="button" class="arrow-btn" id="btnNextHole">Next &rarr;</button>
-        </div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-outline" id="backActionBtn">Back to Scorecard</button>
+        <button type="button" class="btn btn-primary" id="playAgainBtn">Play New Round</button>
       </div>
-      <div class="hole-pills" id="holePills"></div>
     </section>
-
-    <!-- Players List (Hole View) -->
-    <section class="players-list" id="playersList" aria-label="Players"></section>
-
-    <!-- Full Scorecard Grid (Table View) -->
-    <section class="table-card hidden" id="tableCard" aria-label="Full scorecard grid">
-      <div class="table-scroll">
-        <table class="score-table" id="scoreTable"></table>
-      </div>
-      <div class="grid-hint">Tap any score cell to add +1 stroke (long-press or switch to Hole View to subtract).</div>
-    </section>
-
-    <!-- Actions -->
-    <section class="actions-row">
-      <button type="button" class="btn-add-player" id="btnAddPlayer">+ Add Player (2/8)</button>
-      <button type="button" class="btn-finish" id="btnTogglePodium">Show Final Winner</button>
-    </section>
-
-    <!-- Final Standings / Podium -->
-    <section class="podium-card" id="podiumCard" aria-live="polite">
-      <h2 class="podium-title" id="podiumTitle">Final Standings</h2>
-      <p class="podium-sub" id="podiumSub">Lowest total strokes takes the crown.</p>
-      <div class="podium-list" id="podiumList"></div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="spp-footer">
-      Play on with <a href="https://spokanepartypeople.com" target="_blank" rel="noopener">Spokane Party People</a> &middot; Glow Mini-Golf &amp; Party Rentals in Spokane &amp; North Idaho
-    </footer>
   </main>
 
-  <!-- New Game / Reset Modal -->
-  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
-    <div class="modal-box">
-      <h2 class="modal-title" id="resetModalTitle">Start a New Game?</h2>
-      <p class="modal-desc">Keep your player names for another round, or wipe everything for a brand-new group.</p>
-      <div class="modal-actions">
-        <button type="button" class="modal-btn modal-btn-primary" id="btnResetScoresOnly">Reset Scores Only (Keep Players)</button>
-        <button type="button" class="modal-btn modal-btn-danger" id="btnResetAll">Fresh Game (Reset Players &amp; Scores)</button>
-        <button type="button" class="modal-btn modal-btn-cancel" id="btnCancelReset">Cancel</button>
-      </div>
-    </div>
-  </div>
+  <footer>
+    Hosted by <a href="https://spokanepartypeople.com" target="_blank" rel="noopener">Spokane Party People</a>
+  </footer>
 
   <script>
     (function () {
-      const STORAGE_KEY = 'spp_minigolf_scorecard_v1';
-      const MAX_PLAYERS = 8;
-      const MIN_PLAYERS = 2;
-      const PLAYER_COLORS = [
-        '#e84a3d', '#127873', '#f6c24a', '#188bf6',
-        '#8b5cf6', '#ec4899', '#f97316', '#10b981'
-      ];
+      const FIREBASE_PROJECT_ID = 'gcb-tally-ops';
+      const FIRESTORE_BASE = `https://firestore.googleapis.com/v1/projects/${FIREBASE_PROJECT_ID}/databases/(default)/documents`;
+      const OPTIONAL_GHL_WEBHOOK = '';
 
-      function defaultState() {
-        return {
-          holeCount: 3,
-          currentHole: 1,
-          view: 'hole',
-          showPodium: false,
-          players: [
-            { id: 'p1', name: 'Player 1', scores: {} },
-            { id: 'p2', name: 'Player 2', scores: {} }
-          ]
-        };
+      function getLocalDateSlug() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `party-${y}-${m}-${day}`;
       }
 
-      function loadState() {
+      function getPartyInfo() {
+        const params = new URLSearchParams(window.location.search);
+        const raw = (params.get('party') || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+        if (raw.length >= 4 && raw.length <= 40) {
+          const nice = raw.split('-').map(w => w ? w[0].toUpperCase() + w.slice(1) : '').join(' ');
+          return { id: raw, label: nice };
+        }
+        const slug = getLocalDateSlug();
+        const niceDate = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        return { id: slug, label: niceDate };
+      }
+
+      const PARTY = getPartyInfo();
+      const STORAGE_KEY = `spp_minigolf_v2_${PARTY.id}`;
+
+      let state = {
+        name: '',
+        email: '',
+        holesCount: 3,
+        scores: [3, 3, 3],
+        currentHole: 0,
+        postedScoreId: null,
+        leadSent: false,
+        inRound: false
+      };
+
+      let leaderboardEntries = [];
+      let refreshTimer = null;
+
+      // DOM refs
+      const partyLabel = document.getElementById('partyLabel');
+      const screenCheckin = document.getElementById('screenCheckin');
+      const screenScorecard = document.getElementById('screenScorecard');
+      const screenLeaderboard = document.getElementById('screenLeaderboard');
+
+      const checkinForm = document.getElementById('checkinForm');
+      const playerNameInput = document.getElementById('playerName');
+      const playerEmailInput = document.getElementById('playerEmail');
+      const checkinError = document.getElementById('checkinError');
+      const jumpLeaderboardBtn = document.getElementById('jumpLeaderboardBtn');
+
+      const activePlayerName = document.getElementById('activePlayerName');
+      const liveTotalPill = document.getElementById('liveTotalPill');
+      const liveAcesPill = document.getElementById('liveAcesPill');
+      const holeNav = document.getElementById('holeNav');
+      const currentHoleLabel = document.getElementById('currentHoleLabel');
+      const holeScoreVal = document.getElementById('holeScoreVal');
+      const aceCallout = document.getElementById('aceCallout');
+      const minusBtn = document.getElementById('minusBtn');
+      const plusBtn = document.getElementById('plusBtn');
+      const prevHoleBtn = document.getElementById('prevHoleBtn');
+      const nextHoleBtn = document.getElementById('nextHoleBtn');
+      const finishBtn = document.getElementById('finishBtn');
+      const submitStatus = document.getElementById('submitStatus');
+      const scorecardLeaderboardBtn = document.getElementById('scorecardLeaderboardBtn');
+
+      const postConfirmBanner = document.getElementById('postConfirmBanner');
+      const lowestLeaderName = document.getElementById('lowestLeaderName');
+      const lowestLeaderMetric = document.getElementById('lowestLeaderMetric');
+      const acesLeaderName = document.getElementById('acesLeaderName');
+      const acesLeaderMetric = document.getElementById('acesLeaderMetric');
+      const lbTitle = document.getElementById('lbTitle');
+      const lbList = document.getElementById('lbList');
+      const refreshLbBtn = document.getElementById('refreshLbBtn');
+      const backActionBtn = document.getElementById('backActionBtn');
+      const playAgainBtn = document.getElementById('playAgainBtn');
+
+      partyLabel.textContent = PARTY.label;
+
+      function saveLocal() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function loadLocal() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return defaultState();
+          if (!raw) return;
           const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed.players) || parsed.players.length < MIN_PLAYERS) {
-            return defaultState();
+          if (parsed && typeof parsed === 'object') {
+            state = Object.assign(state, parsed);
+            if (!Array.isArray(state.scores) || state.scores.length !== state.holesCount) {
+              state.scores = Array(state.holesCount).fill(3);
+            }
           }
-          return {
-            holeCount: [3, 6, 9].includes(parsed.holeCount) ? parsed.holeCount : 3,
-            currentHole: Math.min(Math.max(1, parsed.currentHole || 1), parsed.holeCount || 3),
-            view: parsed.view === 'table' ? 'table' : 'hole',
-            showPodium: Boolean(parsed.showPodium),
-            players: parsed.players.slice(0, MAX_PLAYERS)
-          };
-        } catch (e) {
-          return defaultState();
-        }
+        } catch (_) {}
       }
 
-      let state = loadState();
+      function showScreen(target) {
+        [screenCheckin, screenScorecard, screenLeaderboard].forEach(s => s.classList.remove('active'));
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      function saveState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (e) {}
-      }
-
-      function getPlayerTotal(player) {
-        let sum = 0;
-        let scoredHoles = 0;
-        for (let h = 1; h <= state.holeCount; h++) {
-          const val = Number(player.scores[h] || 0);
-          if (val > 0) {
-            sum += val;
-            scoredHoles++;
+        if (target === screenLeaderboard) {
+          backActionBtn.style.display = (state.inRound && !state.postedScoreId) ? 'inline-flex' : 'none';
+          if (backActionBtn.style.display === 'none') {
+            playAgainBtn.parentElement.style.gridTemplateColumns = '1fr';
+          } else {
+            playAgainBtn.parentElement.style.gridTemplateColumns = '1fr 1fr';
           }
-        }
-        return { sum, scoredHoles };
-      }
-
-      function getLeaders() {
-        const totals = state.players.map((p) => {
-          const t = getPlayerTotal(p);
-          return { id: p.id, name: p.name.trim() || 'Player', sum: t.sum, scoredHoles: t.scoredHoles };
-        });
-        const active = totals.filter((t) => t.scoredHoles > 0);
-        if (active.length === 0) return { leaders: [], minScore: null, totals };
-        const minScore = Math.min(...active.map((t) => t.sum));
-        const leaders = active.filter((t) => t.sum === minScore);
-        return { leaders, minScore, totals };
-      }
-
-      function adjustScore(playerId, hole, delta) {
-        const p = state.players.find((pl) => pl.id === playerId);
-        if (!p) return;
-        const curr = Number(p.scores[hole] || 0);
-        const next = Math.max(0, Math.min(20, curr + delta));
-        if (next === 0) {
-          delete p.scores[hole];
+          fetchLeaderboard();
+          startAutoRefresh();
         } else {
-          p.scores[hole] = next;
+          stopAutoRefresh();
         }
-        saveState();
-        render();
       }
 
-      function addPlayer() {
-        if (state.players.length >= MAX_PLAYERS) return;
-        const num = state.players.length + 1;
-        state.players.push({
-          id: 'p' + Date.now() + '_' + num,
-          name: 'Player ' + num,
-          scores: {}
+      function startAutoRefresh() {
+        stopAutoRefresh();
+        refreshTimer = setInterval(fetchLeaderboard, 10000);
+      }
+
+      function stopAutoRefresh() {
+        if (refreshTimer) {
+          clearInterval(refreshTimer);
+          refreshTimer = null;
+        }
+      }
+
+      function getTotal(scores) {
+        return scores.reduce((a, b) => a + b, 0);
+      }
+
+      function getAces(scores) {
+        return scores.filter(s => s === 1).length;
+      }
+
+      function renderScorecard() {
+        activePlayerName.textContent = state.name;
+        const total = getTotal(state.scores);
+        const aces = getAces(state.scores);
+        liveTotalPill.textContent = `Total: ${total}`;
+        liveAcesPill.textContent = `Aces: ${aces}`;
+
+        holeNav.innerHTML = '';
+        state.scores.forEach((sc, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'hole-dot' + (idx === state.currentHole ? ' active' : '') + (sc === 1 ? ' ace' : '');
+          btn.innerHTML = `<span>H${idx + 1}</span><span class="val">${sc}</span>`;
+          btn.addEventListener('click', () => {
+            state.currentHole = idx;
+            saveLocal();
+            renderScorecard();
+          });
+          holeNav.appendChild(btn);
         });
-        saveState();
-        render();
+
+        const curScore = state.scores[state.currentHole];
+        currentHoleLabel.textContent = `Hole ${state.currentHole + 1} of ${state.holesCount}`;
+        holeScoreVal.textContent = curScore;
+        aceCallout.classList.toggle('show', curScore === 1);
+
+        prevHoleBtn.disabled = state.currentHole === 0;
+        nextHoleBtn.disabled = state.currentHole === state.holesCount - 1;
+        nextHoleBtn.textContent = state.currentHole === state.holesCount - 1 ? 'Final Hole' : 'Next Hole';
       }
 
-      function removePlayer(playerId) {
-        if (state.players.length <= MIN_PLAYERS) return;
-        state.players = state.players.filter((p) => p.id !== playerId);
-        saveState();
-        render();
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       }
 
-      function renderLeaderBanner(leaderInfo) {
-        const labelEl = document.getElementById('leaderLabel');
-        const textEl = document.getElementById('leaderText');
-        const pillEl = document.getElementById('leaderPill');
+      async function captureOptionalLead(name, email) {
+        const cleanEmail = (email || '').trim().toLowerCase();
+        if (!cleanEmail || state.leadSent) return;
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(cleanEmail)) return;
 
-        if (leaderInfo.leaders.length === 0) {
-          labelEl.textContent = 'Lowest Score Wins';
-          textEl.textContent = 'Tap + to start scoring Hole ' + state.currentHole;
-          pillEl.classList.add('hidden');
+        const nowIso = new Date().toISOString();
+        try {
+          await fetch(`${FIRESTORE_BASE}/spp_minigolf_leads`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              fields: {
+                name: { stringValue: name.slice(0, 60) },
+                email: { stringValue: cleanEmail.slice(0, 120) },
+                partyId: { stringValue: PARTY.id },
+                createdAt: { stringValue: nowIso }
+              }
+            })
+          });
+          state.leadSent = true;
+          saveLocal();
+        } catch (_) {}
+
+        if (OPTIONAL_GHL_WEBHOOK) {
+          try {
+            fetch(OPTIONAL_GHL_WEBHOOK, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                name,
+                email: cleanEmail,
+                party_id: PARTY.id,
+                tag: `spp-minigolf-${PARTY.id}`
+              })
+            }).catch(() => {});
+          } catch (_) {}
+        }
+      }
+
+      async function postScoreToFirestore() {
+        const total = getTotal(state.scores);
+        const holesInOne = getAces(state.scores);
+        const nowIso = new Date().toISOString();
+
+        const payload = {
+          fields: {
+            name: { stringValue: state.name.trim().slice(0, 40) },
+            holesCount: { integerValue: String(state.holesCount) },
+            scores: { arrayValue: { values: state.scores.map(n => ({ integerValue: String(n) })) } },
+            total: { integerValue: String(total) },
+            holesInOne: { integerValue: String(holesInOne) },
+            createdAt: { stringValue: nowIso }
+          }
+        };
+
+        const res = await fetch(`${FIRESTORE_BASE}/spp_minigolf_parties/${encodeURIComponent(PARTY.id)}/scores`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          const errTxt = await res.text();
+          throw new Error(`HTTP ${res.status}: ${errTxt}`);
+        }
+        const doc = await res.json();
+        const docId = (doc.name || '').split('/').pop() || nowIso;
+        return { id: docId, name: state.name, holesCount: state.holesCount, scores: [...state.scores], total, holesInOne, createdAt: nowIso };
+      }
+
+      async function fetchLeaderboard() {
+        refreshLbBtn.textContent = 'Syncing...';
+        try {
+          const res = await fetch(`${FIRESTORE_BASE}/spp_minigolf_parties/${encodeURIComponent(PARTY.id)}/scores?pageSize=200`);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const docs = data.documents || [];
+          leaderboardEntries = docs.map(d => {
+            const f = d.fields || {};
+            const arr = (f.scores && f.scores.arrayValue && f.scores.arrayValue.values) || [];
+            return {
+              id: (d.name || '').split('/').pop(),
+              name: (f.name && f.name.stringValue) || 'Player',
+              holesCount: parseInt((f.holesCount && f.holesCount.integerValue) || '3', 10),
+              scores: arr.map(v => parseInt(v.integerValue || '0', 10)),
+              total: parseInt((f.total && f.total.integerValue) || '0', 10),
+              holesInOne: parseInt((f.holesInOne && f.holesInOne.integerValue) || '0', 10),
+              createdAt: (f.createdAt && f.createdAt.stringValue) || ''
+            };
+          });
+          renderLeaderboard();
+          updateJumpCount();
+        } catch (err) {
+          lbList.innerHTML = `<div class="empty-state">Could not reach live leaderboard right now. Tap Refresh to try again.</div>`;
+        } finally {
+          refreshLbBtn.textContent = 'Refresh';
+        }
+      }
+
+      function updateJumpCount() {
+        const n = leaderboardEntries.length;
+        jumpLeaderboardBtn.textContent = n > 0
+          ? `View Live Party Leaderboard (${n} played)`
+          : 'View Live Party Leaderboard';
+      }
+
+      function renderLeaderboard() {
+        const n = leaderboardEntries.length;
+        lbTitle.textContent = n > 0 ? `Party Standings (${n})` : 'Party Standings';
+
+        if (n === 0) {
+          lowestLeaderName.textContent = 'No scores yet';
+          lowestLeaderMetric.textContent = 'Be the first to finish';
+          acesLeaderName.textContent = 'Up for Grabs';
+          acesLeaderMetric.textContent = '0 aces posted yet';
+          lbList.innerHTML = `<div class="empty-state">No rounds posted for this party yet. Step up to the tee and set the score to beat!</div>`;
           return;
         }
 
-        const names = leaderInfo.leaders.map((l) => l.name);
-        if (names.length === 1) {
-          labelEl.textContent = 'Current Leader';
-          textEl.textContent = names[0];
+        // Sort: lowest total first, then most aces, then earliest finish
+        const sorted = [...leaderboardEntries].sort((a, b) => {
+          if (a.total !== b.total) return a.total - b.total;
+          if (b.holesInOne !== a.holesInOne) return b.holesInOne - a.holesInOne;
+          return a.createdAt.localeCompare(b.createdAt);
+        });
+
+        // Prize 1: Lowest Score
+        const minTotal = sorted[0].total;
+        const lowLeaders = sorted.filter(e => e.total === minTotal);
+        lowestLeaderName.textContent = lowLeaders.map(e => e.name).slice(0, 2).join(' & ') + (lowLeaders.length > 2 ? ` +${lowLeaders.length - 2}` : '');
+        lowestLeaderMetric.textContent = `${minTotal} strokes${lowLeaders.length > 1 ? ' (Tied)' : ''}`;
+
+        // Prize 2: Most Hole-in-Ones
+        const maxAces = Math.max(...sorted.map(e => e.holesInOne));
+        if (maxAces > 0) {
+          const aceLeaders = sorted.filter(e => e.holesInOne === maxAces);
+          acesLeaderName.textContent = aceLeaders.map(e => e.name).slice(0, 2).join(' & ') + (aceLeaders.length > 2 ? ` +${aceLeaders.length - 2}` : '');
+          acesLeaderMetric.textContent = `${maxAces} Hole-in-One${maxAces === 1 ? '' : 's'}${aceLeaders.length > 1 ? ' (Tied)' : ''}`;
         } else {
-          labelEl.textContent = 'Tied for 1st Place';
-          textEl.textContent = names.join(' & ');
-        }
-        pillEl.textContent = leaderInfo.minScore + (leaderInfo.minScore === 1 ? ' stroke' : ' strokes');
-        pillEl.classList.remove('hidden');
-      }
-
-      function renderHoleNav() {
-        const holeNavCard = document.getElementById('holeNavCard');
-        holeNavCard.classList.toggle('hidden', state.view !== 'hole');
-        if (state.view !== 'hole') return;
-
-        const roundNum = Math.ceil(state.currentHole / 3);
-        const holeInRound = ((state.currentHole - 1) % 3) + 1;
-        document.getElementById('currentHoleTitle').textContent = 'Hole ' + state.currentHole;
-        const roundPill = document.getElementById('currentRoundPill');
-        if (state.holeCount > 3) {
-          roundPill.textContent = 'Round ' + roundNum + ' · Course Hole ' + holeInRound;
-          roundPill.classList.remove('hidden');
-        } else {
-          roundPill.textContent = '3-Hole Course';
-          roundPill.classList.remove('hidden');
+          acesLeaderName.textContent = 'Up for Grabs';
+          acesLeaderMetric.textContent = 'No Hole-in-Ones yet';
         }
 
-        document.getElementById('btnPrevHole').disabled = state.currentHole <= 1;
-        document.getElementById('btnNextHole').disabled = state.currentHole >= state.holeCount;
-
-        const pillsEl = document.getElementById('holePills');
-        pillsEl.innerHTML = '';
-        for (let h = 1; h <= state.holeCount; h++) {
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          const anyScored = state.players.some((p) => Number(p.scores[h] || 0) > 0);
-          btn.className = 'hole-pill' + (h === state.currentHole ? ' active' : '') + (anyScored ? ' scored' : '');
-          btn.textContent = 'H' + h;
-          btn.setAttribute('aria-label', 'Hole ' + h);
-          btn.addEventListener('click', () => {
-            state.currentHole = h;
-            saveState();
-            render();
-          });
-          pillsEl.appendChild(btn);
-        }
-      }
-
-      function renderPlayersHoleView(leaderIds) {
-        const listEl = document.getElementById('playersList');
-        listEl.classList.toggle('hidden', state.view !== 'hole');
-        if (state.view !== 'hole') return;
-
-        listEl.innerHTML = '';
-        state.players.forEach((player, idx) => {
-          const score = Number(player.scores[state.currentHole] || 0);
-          const { sum, scoredHoles } = getPlayerTotal(player);
-          const isLeader = leaderIds.has(player.id);
-
-          const card = document.createElement('div');
-          card.className = 'player-card' + (isLeader ? ' is-leader' : '');
-
-          const info = document.createElement('div');
-          info.className = 'player-info';
-
-          const nameRow = document.createElement('div');
-          nameRow.className = 'player-name-row';
-
-          const dot = document.createElement('span');
-          dot.className = 'player-color-dot';
-          dot.style.backgroundColor = PLAYER_COLORS[idx % PLAYER_COLORS.length];
-
-          const input = document.createElement('input');
-          input.type = 'text';
-          input.className = 'player-name-input';
-          input.value = player.name;
-          input.maxLength = 24;
-          input.setAttribute('aria-label', 'Player ' + (idx + 1) + ' name');
-          input.addEventListener('input', (e) => {
-            player.name = e.target.value;
-            saveState();
-            renderLeaderBanner(getLeaders());
-            if (state.showPodium) renderPodium(getLeaders());
-          });
-
-          nameRow.appendChild(dot);
-          nameRow.appendChild(input);
-
-          if (state.players.length > MIN_PLAYERS) {
-            const rmBtn = document.createElement('button');
-            rmBtn.type = 'button';
-            rmBtn.className = 'btn-remove-player';
-            rmBtn.innerHTML = '&times;';
-            rmBtn.title = 'Remove player';
-            rmBtn.setAttribute('aria-label', 'Remove ' + player.name);
-            rmBtn.addEventListener('click', () => removePlayer(player.id));
-            nameRow.appendChild(rmBtn);
+        lbList.innerHTML = '';
+        let currentRank = 1;
+        sorted.forEach((entry, i) => {
+          if (i > 0 && entry.total !== sorted[i - 1].total) {
+            currentRank = i + 1;
           }
+          const isMe = state.postedScoreId && entry.id === state.postedScoreId;
+          const row = document.createElement('div');
+          row.className = 'lb-row' + (isMe ? ' me' : '');
 
-          const meta = document.createElement('div');
-          meta.className = 'player-meta';
+          const rankClass = currentRank === 1 ? 'r1' : currentRank === 2 ? 'r2' : currentRank === 3 ? 'r3' : '';
+          const holeBreakdown = entry.scores.length ? `Holes: ${entry.scores.join(' / ')}` : `${entry.holesCount} holes`;
+          const aceText = entry.holesInOne > 0 ? `${entry.holesInOne} Ace${entry.holesInOne === 1 ? '' : 's'}` : `${entry.holesCount} holes`;
 
-          const totalChip = document.createElement('span');
-          totalChip.className = 'total-chip';
-          totalChip.textContent = (isLeader ? '★ ' : '') + 'Total: ' + sum;
-          meta.appendChild(totalChip);
-
-          const holesText = document.createElement('span');
-          holesText.textContent = scoredHoles + '/' + state.holeCount + ' holes';
-          meta.appendChild(holesText);
-
-          if (score === 1) {
-            const ace = document.createElement('span');
-            ace.className = 'ace-chip';
-            ace.textContent = 'HOLE IN ONE!';
-            meta.appendChild(ace);
-          }
-
-          info.appendChild(nameRow);
-          info.appendChild(meta);
-
-          const stepper = document.createElement('div');
-          stepper.className = 'stepper';
-
-          const minusBtn = document.createElement('button');
-          minusBtn.type = 'button';
-          minusBtn.className = 'step-btn step-minus';
-          minusBtn.textContent = '−';
-          minusBtn.disabled = score <= 0;
-          minusBtn.setAttribute('aria-label', 'Decrease score for ' + player.name);
-          minusBtn.addEventListener('click', () => adjustScore(player.id, state.currentHole, -1));
-
-          const valEl = document.createElement('div');
-          valEl.className = 'step-value' + (score === 0 ? ' empty' : '');
-          valEl.textContent = score === 0 ? '–' : String(score);
-
-          const plusBtn = document.createElement('button');
-          plusBtn.type = 'button';
-          plusBtn.className = 'step-btn step-plus';
-          plusBtn.textContent = '+';
-          plusBtn.setAttribute('aria-label', 'Increase score for ' + player.name);
-          plusBtn.addEventListener('click', () => adjustScore(player.id, state.currentHole, 1));
-
-          stepper.appendChild(minusBtn);
-          stepper.appendChild(valEl);
-          stepper.appendChild(plusBtn);
-
-          card.appendChild(info);
-          card.appendChild(stepper);
-          listEl.appendChild(card);
+          row.innerHTML = `
+            <div class="rank-badge ${rankClass}">#${currentRank}</div>
+            <div>
+              <div class="lb-name">${escapeHtml(entry.name)}${isMe ? ' <span class="you-tag">You</span>' : ''}</div>
+              <div class="lb-sub">${escapeHtml(holeBreakdown)}</div>
+            </div>
+            <div class="lb-score">
+              <strong>${entry.total}</strong>
+              <small>${escapeHtml(aceText)}</small>
+            </div>
+          `;
+          lbList.appendChild(row);
         });
       }
 
-      function renderTableView(leaderIds) {
-        const tableCard = document.getElementById('tableCard');
-        tableCard.classList.toggle('hidden', state.view !== 'table');
-        if (state.view !== 'table') return;
-
-        const table = document.getElementById('scoreTable');
-        let thead = '<thead><tr><th>Player</th>';
-        for (let h = 1; h <= state.holeCount; h++) {
-          thead += '<th>H' + h + '</th>';
-        }
-        thead += '<th>Total</th></tr></thead>';
-
-        const tbody = document.createElement('tbody');
-        state.players.forEach((player) => {
-          const tr = document.createElement('tr');
-          const isLeader = leaderIds.has(player.id);
-          if (isLeader) tr.className = 'is-leader';
-
-          const nameTd = document.createElement('td');
-          nameTd.textContent = (isLeader ? '★ ' : '') + (player.name.trim() || 'Player');
-          tr.appendChild(nameTd);
-
-          for (let h = 1; h <= state.holeCount; h++) {
-            const td = document.createElement('td');
-            const val = Number(player.scores[h] || 0);
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = 'grid-cell-btn' + (val === 0 ? ' empty' : '');
-            btn.textContent = val === 0 ? '–' : String(val);
-            btn.setAttribute('aria-label', player.name + ' Hole ' + h + ' score');
-            btn.addEventListener('click', () => adjustScore(player.id, h, 1));
-            td.appendChild(btn);
-            tr.appendChild(td);
-          }
-
-          const totalTd = document.createElement('td');
-          totalTd.className = 'total-col';
-          totalTd.textContent = String(getPlayerTotal(player).sum);
-          tr.appendChild(totalTd);
-
-          tbody.appendChild(tr);
-        });
-
-        table.innerHTML = thead;
-        table.appendChild(tbody);
-      }
-
-      function renderPodium(leaderInfo) {
-        const podiumCard = document.getElementById('podiumCard');
-        const toggleBtn = document.getElementById('btnTogglePodium');
-        podiumCard.classList.toggle('visible', state.showPodium);
-        toggleBtn.textContent = state.showPodium ? 'Hide Final Winner' : 'Show Final Winner';
-
-        if (!state.showPodium) return;
-
-        const sorted = [...leaderInfo.totals].sort((a, b) => {
-          if (a.scoredHoles === 0 && b.scoredHoles === 0) return 0;
-          if (a.scoredHoles === 0) return 1;
-          if (b.scoredHoles === 0) return -1;
-          return a.sum - b.sum;
-        });
-
-        const titleEl = document.getElementById('podiumTitle');
-        const subEl = document.getElementById('podiumSub');
-        if (leaderInfo.leaders.length === 0) {
-          titleEl.textContent = 'No Scores Yet';
-          subEl.textContent = 'Add strokes on at least one hole to crown a winner.';
-        } else if (leaderInfo.leaders.length === 1) {
-          titleEl.textContent = 'Winner: ' + leaderInfo.leaders[0].name;
-          subEl.textContent = 'Finished on top with ' + leaderInfo.minScore + ' total strokes.';
-        } else {
-          titleEl.textContent = 'Tie Game!';
-          subEl.textContent = leaderInfo.leaders.map((l) => l.name).join(' & ') + ' tied at ' + leaderInfo.minScore + ' strokes.';
-        }
-
-        const listEl = document.getElementById('podiumList');
-        listEl.innerHTML = '';
-        sorted.forEach((row, idx) => {
-          const isFirst = row.scoredHoles > 0 && row.sum === leaderInfo.minScore;
-          const div = document.createElement('div');
-          div.className = 'podium-row' + (isFirst ? ' first' : '');
-          div.innerHTML =
-            '<span class="podium-rank">#' + (idx + 1) + '</span>' +
-            '<span class="podium-name"></span>' +
-            '<span class="podium-strokes">' + (row.scoredHoles > 0 ? row.sum + ' strokes' : '—') + '</span>';
-          div.querySelector('.podium-name').textContent = row.name;
-          listEl.appendChild(div);
-        });
-      }
-
-      function renderControls() {
-        document.querySelectorAll('.seg-btn').forEach((btn) => {
-          btn.classList.toggle('active', Number(btn.dataset.holes) === state.holeCount);
-        });
-        document.querySelectorAll('.view-btn').forEach((btn) => {
-          btn.classList.toggle('active', btn.dataset.view === state.view);
-        });
-        const addBtn = document.getElementById('btnAddPlayer');
-        addBtn.disabled = state.players.length >= MAX_PLAYERS;
-        addBtn.textContent = state.players.length >= MAX_PLAYERS
-          ? 'Max 8 Players Reached'
-          : '+ Add Player (' + state.players.length + '/' + MAX_PLAYERS + ')';
-      }
-
-      function render() {
-        const leaderInfo = getLeaders();
-        const leaderIds = new Set(leaderInfo.leaders.map((l) => l.id));
-        renderControls();
-        renderLeaderBanner(leaderInfo);
-        renderHoleNav();
-        renderPlayersHoleView(leaderIds);
-        renderTableView(leaderIds);
-        renderPodium(leaderInfo);
-      }
-
-      // Wire events
-      document.querySelectorAll('.seg-btn').forEach((btn) => {
+      // Event listeners
+      document.querySelectorAll('.holes-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          state.holeCount = Number(btn.dataset.holes);
-          if (state.currentHole > state.holeCount) state.currentHole = state.holeCount;
-          saveState();
-          render();
+          document.querySelectorAll('.holes-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.holesCount = parseInt(btn.dataset.holes, 10);
         });
       });
 
-      document.querySelectorAll('.view-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.view = btn.dataset.view;
-          saveState();
-          render();
-        });
+      checkinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = playerNameInput.value.trim();
+        const email = playerEmailInput.value.trim();
+        checkinError.style.display = 'none';
+
+        if (!name) {
+          checkinError.textContent = 'Please enter your name to start scoring.';
+          checkinError.style.display = 'block';
+          playerNameInput.focus();
+          return;
+        }
+
+        if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          checkinError.textContent = 'That email address does not look valid. Fix it or leave it blank.';
+          checkinError.style.display = 'block';
+          playerEmailInput.focus();
+          return;
+        }
+
+        state.name = name;
+        state.email = email;
+        state.scores = Array(state.holesCount).fill(3);
+        state.currentHole = 0;
+        state.postedScoreId = null;
+        state.leadSent = false;
+        state.inRound = true;
+        saveLocal();
+
+        if (email) {
+          captureOptionalLead(name, email);
+        }
+
+        submitStatus.className = 'status-banner';
+        submitStatus.textContent = '';
+        renderScorecard();
+        showScreen(screenScorecard);
       });
 
-      document.getElementById('btnPrevHole').addEventListener('click', () => {
-        if (state.currentHole > 1) {
-          state.currentHole--;
-          saveState();
-          render();
+      minusBtn.addEventListener('click', () => {
+        if (state.scores[state.currentHole] > 1) {
+          state.scores[state.currentHole] -= 1;
+          saveLocal();
+          renderScorecard();
         }
       });
 
-      document.getElementById('btnNextHole').addEventListener('click', () => {
-        if (state.currentHole < state.holeCount) {
-          state.currentHole++;
-          saveState();
-          render();
+      plusBtn.addEventListener('click', () => {
+        if (state.scores[state.currentHole] < 12) {
+          state.scores[state.currentHole] += 1;
+          saveLocal();
+          renderScorecard();
         }
       });
 
-      document.getElementById('btnAddPlayer').addEventListener('click', addPlayer);
-
-      document.getElementById('btnTogglePodium').addEventListener('click', () => {
-        state.showPodium = !state.showPodium;
-        saveState();
-        render();
-        if (state.showPodium) {
-          document.getElementById('podiumCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      prevHoleBtn.addEventListener('click', () => {
+        if (state.currentHole > 0) {
+          state.currentHole -= 1;
+          saveLocal();
+          renderScorecard();
         }
       });
 
-      // Reset modal
-      const resetModal = document.getElementById('resetModal');
-      document.getElementById('btnOpenReset').addEventListener('click', () => {
-        resetModal.classList.add('open');
-      });
-      document.getElementById('btnCancelReset').addEventListener('click', () => {
-        resetModal.classList.remove('open');
-      });
-      resetModal.addEventListener('click', (e) => {
-        if (e.target === resetModal) resetModal.classList.remove('open');
-      });
-      document.getElementById('btnResetScoresOnly').addEventListener('click', () => {
-        state.players.forEach((p) => { p.scores = {}; });
-        state.currentHole = 1;
-        state.showPodium = false;
-        saveState();
-        resetModal.classList.remove('open');
-        render();
-      });
-      document.getElementById('btnResetAll').addEventListener('click', () => {
-        state = defaultState();
-        saveState();
-        resetModal.classList.remove('open');
-        render();
+      nextHoleBtn.addEventListener('click', () => {
+        if (state.currentHole < state.holesCount - 1) {
+          state.currentHole += 1;
+          saveLocal();
+          renderScorecard();
+        }
       });
 
-      render();
+      finishBtn.addEventListener('click', async () => {
+        finishBtn.disabled = true;
+        finishBtn.textContent = 'Posting Score...';
+        submitStatus.className = 'status-banner';
+        submitStatus.textContent = '';
+
+        try {
+          const posted = await postScoreToFirestore();
+          state.postedScoreId = posted.id;
+          state.inRound = false;
+          saveLocal();
+
+          postConfirmBanner.textContent = `Score posted for ${posted.name}: ${posted.total} strokes (${posted.holesInOne} Hole-in-One${posted.holesInOne === 1 ? '' : 's'}).`;
+          postConfirmBanner.className = 'status-banner ok';
+          showScreen(screenLeaderboard);
+        } catch (err) {
+          submitStatus.textContent = 'Could not post score right now. Check signal and tap Finish again.';
+          submitStatus.className = 'status-banner err';
+        } finally {
+          finishBtn.disabled = false;
+          finishBtn.textContent = 'Finish & Post to Party Leaderboard';
+        }
+      });
+
+      jumpLeaderboardBtn.addEventListener('click', () => {
+        postConfirmBanner.className = 'status-banner';
+        postConfirmBanner.textContent = '';
+        showScreen(screenLeaderboard);
+      });
+
+      scorecardLeaderboardBtn.addEventListener('click', () => {
+        postConfirmBanner.className = 'status-banner';
+        postConfirmBanner.textContent = '';
+        showScreen(screenLeaderboard);
+      });
+
+      backActionBtn.addEventListener('click', () => {
+        renderScorecard();
+        showScreen(screenScorecard);
+      });
+
+      playAgainBtn.addEventListener('click', () => {
+        state.scores = Array(state.holesCount).fill(3);
+        state.currentHole = 0;
+        state.postedScoreId = null;
+        state.inRound = false;
+        saveLocal();
+        playerNameInput.value = state.name || '';
+        playerEmailInput.value = state.email || '';
+        postConfirmBanner.className = 'status-banner';
+        showScreen(screenCheckin);
+      });
+
+      refreshLbBtn.addEventListener('click', fetchLeaderboard);
+
+      // Init
+      loadLocal();
+      if (state.inRound && state.name) {
+        renderScorecard();
+        showScreen(screenScorecard);
+      } else {
+        if (state.name) playerNameInput.value = state.name;
+        if (state.email) playerEmailInput.value = state.email;
+        fetchLeaderboard();
+      }
     })();
   </script>
 </body>

@@ -45,7 +45,7 @@
       background: #faf5ea;
       border: 6px solid #1b2951;
       border-radius: 22px;
-      padding: 28px 24px 24px;
+      padding: 24px 22px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -58,68 +58,102 @@
     .top-ribbon {
       background: #1b2951;
       color: #f6c24a;
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 7px 18px;
+      padding: 6px 16px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      display: inline-block;
     }
     h1 {
       font-family: 'Fraunces', Georgia, serif;
       color: #1b2951;
-      font-size: 32px;
-      line-height: 1.12;
-      margin: 4px 0 8px;
+      font-size: 31px;
+      line-height: 1.1;
+      margin: 2px 0 6px;
+    }
+    .honor-pill {
+      display: inline-block;
+      background: #e84a3d;
+      color: #ffffff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin: 4px 0 6px;
     }
     .subtitle {
-      font-size: 15px;
+      font-size: 13.5px;
       color: #3d4457;
-      margin: 0 0 16px;
-      font-weight: 500;
+      margin: 2px 0 10px;
+      font-weight: 600;
     }
     .qr-box {
       background: #ffffff;
       border: 3px solid #f6c24a;
       border-radius: 20px;
-      padding: 16px;
+      padding: 14px;
       box-shadow: 0 8px 20px rgba(27, 41, 81, 0.10);
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .qr-box img {
       display: block;
-      width: 245px;
-      height: 245px;
+      width: 225px;
+      height: 225px;
+    }
+    .prizes-box {
+      width: 100%;
+      background: #1b2951;
+      color: #faf5ea;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+    .prizes-title {
+      font-family: 'Fredoka', sans-serif;
+      color: #f6c24a;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .prizes-list {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.35;
     }
     .steps {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       justify-content: center;
-      margin-bottom: 14px;
-      font-size: 12.5px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
       font-weight: 700;
       color: #127873;
     }
     .steps span {
       background: #e6f4f3;
-      padding: 5px 10px;
+      padding: 5px 9px;
       border-radius: 999px;
     }
     .footer-brand {
       width: 100%;
       border-top: 1.5px solid #e6e2d8;
-      padding-top: 12px;
+      padding-top: 10px;
     }
     .footer-brand strong {
       display: block;
       font-family: 'Fraunces', Georgia, serif;
-      font-size: 17px;
+      font-size: 16px;
       color: #1b2951;
     }
     .footer-brand small {
       color: #5b6478;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
     }
     @media print {
@@ -140,18 +174,24 @@
   <div class="sign-frame">
     <div>
       <div class="top-ribbon">Spokane Party People</div>
-      <h1>Scan to Keep Score!</h1>
-      <p class="subtitle">Interactive Mini-Golf Scorecard &middot; No App or Login Needed</p>
+      <h1>Scan to Play &amp; Score!</h1>
+      <div class="honor-pill">Honor System &middot; Score Yourself</div>
+      <p class="subtitle">Live Party Leaderboard &middot; No App or Login Needed</p>
     </div>
 
     <div class="qr-box">
-      <img src="./qr/spp-minigolf-scorecard-qr.svg" alt="QR Code for Spokane Party People Mini-Golf Scorecard" />
+      <img src="./qr/spp-minigolf-scorecard-qr.svg" alt="QR Code for Spokane Party People Mini-Golf Leaderboard" />
+    </div>
+
+    <div class="prizes-box">
+      <div class="prizes-title">Two Separate Prizes Up For Grabs</div>
+      <div class="prizes-list">1. Lowest Total Score &nbsp;&bull;&nbsp; 2. Most Hole-in-Ones</div>
     </div>
 
     <div class="steps">
-      <span>1. Point Camera</span>
-      <span>2. Add Players</span>
-      <span>3. Crown Winner</span>
+      <span>1. Scan &amp; Enter Name</span>
+      <span>2. Score Yourself</span>
+      <span>3. Join Leaderboard</span>
     </div>
 
     <div class="footer-brand">
