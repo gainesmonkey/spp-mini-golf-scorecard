@@ -968,7 +968,7 @@
         return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
       }
 
-      async function captureOptionalLead(name, email) {
+      async function captureOptionalLead(name, email, emailConsent) {
         const cleanEmail = (email || '').trim().toLowerCase();
         if (!cleanEmail || state.leadSent) return;
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -984,6 +984,7 @@
                 name: { stringValue: name.slice(0, 60) },
                 email: { stringValue: cleanEmail.slice(0, 120) },
                 partyId: { stringValue: PARTY.id },
+                emailConsent: { booleanValue: Boolean(emailConsent) },
                 createdAt: { stringValue: nowIso }
               }
             })
@@ -991,21 +992,6 @@
           state.leadSent = true;
           saveLocal();
         } catch (_) {}
-
-        if (OPTIONAL_GHL_WEBHOOK) {
-          try {
-            fetch(OPTIONAL_GHL_WEBHOOK, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                name,
-                email: cleanEmail,
-                party_id: PARTY.id,
-                tag: `spp-minigolf-${PARTY.id}`
-              })
-            }).catch(() => {});
-          } catch (_) {}
-        }
       }
 
       async function postScoreToFirestore() {
@@ -1179,12 +1165,7 @@
           return;
         }
 
-        if (email && !emailConsentCheck.checked) {
-          checkinError.textContent = 'Please check the email consent box above, or clear the email field to play without one.';
-          checkinError.style.display = 'block';
-          emailConsentCheck.focus();
-          return;
-        }
+        const emailConsent = Boolean(email && emailConsentCheck.checked);
 
         state.name = name;
         state.email = email;
@@ -1196,7 +1177,7 @@
         saveLocal();
 
         if (email) {
-          captureOptionalLead(name, email);
+          captureOptionalLead(name, email, emailConsent);
         }
 
         submitStatus.className = 'status-banner';
