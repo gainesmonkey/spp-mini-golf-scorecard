@@ -180,6 +180,40 @@
       margin-top: 5px;
     }
 
+    .consent-box {
+      display: none;
+      margin-top: 10px;
+      padding: 11px 12px;
+      background: var(--teal-soft);
+      border: 1.5px solid #b6dedb;
+      border-radius: 12px;
+      align-items: flex-start;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .consent-box.show {
+      display: flex;
+    }
+
+    .consent-box input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin: 2px 0 0;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .consent-box label {
+      margin: 0;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.4;
+      cursor: pointer;
+    }
+
     .holes-picker {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -659,6 +693,10 @@
             <label for="playerEmail">Email Address <span class="opt">(optional)</span></label>
             <input id="playerEmail" name="playerEmail" type="email" maxlength="120" placeholder="you@example.com" autocomplete="email" />
             <div class="field-hint">Optional. Never shown on the public leaderboard.</div>
+            <div class="consent-box" id="emailConsentBox">
+              <input type="checkbox" id="emailConsentCheck" name="emailConsentCheck" />
+              <label for="emailConsentCheck">Yes, Spokane Party People may email me party updates and occasional offers. Unsubscribe anytime.</label>
+            </div>
           </div>
 
           <div class="field">
@@ -805,6 +843,8 @@
       const checkinForm = document.getElementById('checkinForm');
       const playerNameInput = document.getElementById('playerName');
       const playerEmailInput = document.getElementById('playerEmail');
+      const emailConsentBox = document.getElementById('emailConsentBox');
+      const emailConsentCheck = document.getElementById('emailConsentCheck');
       const checkinError = document.getElementById('checkinError');
       const jumpLeaderboardBtn = document.getElementById('jumpLeaderboardBtn');
 
@@ -1109,6 +1149,16 @@
         });
       });
 
+      function syncConsentVisibility() {
+        const hasEmail = playerEmailInput.value.trim().length > 0;
+        emailConsentBox.classList.toggle('show', hasEmail);
+        if (!hasEmail) {
+          emailConsentCheck.checked = false;
+        }
+      }
+
+      playerEmailInput.addEventListener('input', syncConsentVisibility);
+
       checkinForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = playerNameInput.value.trim();
@@ -1126,6 +1176,13 @@
           checkinError.textContent = 'That email address does not look valid. Fix it or leave it blank.';
           checkinError.style.display = 'block';
           playerEmailInput.focus();
+          return;
+        }
+
+        if (email && !emailConsentCheck.checked) {
+          checkinError.textContent = 'Please check the email consent box above, or clear the email field to play without one.';
+          checkinError.style.display = 'block';
+          emailConsentCheck.focus();
           return;
         }
 
@@ -1229,6 +1286,7 @@
         saveLocal();
         playerNameInput.value = state.name || '';
         playerEmailInput.value = state.email || '';
+        syncConsentVisibility();
         postConfirmBanner.className = 'status-banner';
         showScreen(screenCheckin);
       });
@@ -1243,6 +1301,7 @@
       } else {
         if (state.name) playerNameInput.value = state.name;
         if (state.email) playerEmailInput.value = state.email;
+        syncConsentVisibility();
         fetchLeaderboard();
       }
     })();
